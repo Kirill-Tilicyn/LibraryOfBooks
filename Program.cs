@@ -4,7 +4,7 @@ namespace LibraryOfBooks
 {
     internal class Program
     {
-        public enum MenuAction
+        private enum MenuAction
         {
             AddBook = 1,
             DeleteBook = 2,
@@ -12,7 +12,7 @@ namespace LibraryOfBooks
             Exit = 4
         }
 
-        static void Main(string[] args)
+        public static void Main(string[] args)
         {
             Library library = new Library();
 
