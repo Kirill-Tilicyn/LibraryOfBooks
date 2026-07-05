@@ -5,15 +5,20 @@ namespace LibraryOfBooks
 {
     public class Library
     {
-        private List<string> _books = new List<string>()
+        private List<string> _books;
+
+        public Library()
         {
+            _books = new List<string>
+            {
             "Гарри Потер",
             "Муму",
             "Рассвет Жатвы",
             "Железное пламя",
             "Эйзен",
-            "Лес",
-        };
+            "Лес"
+            };
+        }
 
         public void AddBook()
         {
