@@ -58,14 +58,9 @@ namespace LibraryOfBooks
             return true;
         }
 
-        public void ShowBooks()
+        public List<string> ShowBooks()
         {
-            Console.WriteLine("Список книг: ");
-
-            foreach (string book in _books)
-            {
-                Console.WriteLine(book);
-            }
+            return _books;
         }
     }
 }

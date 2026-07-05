@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using static System.Collections.Specialized.BitVector32;
 
 namespace LibraryOfBooks
@@ -39,6 +40,8 @@ namespace LibraryOfBooks
                     bool hasActionCompleted = false;
                     string userBook = null;
 
+                    List<string> books = new List<string>();
+
                     if (userNumber == (int)MenuAction.AddBook || userNumber == (int)MenuAction.DeleteBook)
                     {
                         userBook = RequestBookFromUser();
@@ -55,7 +58,7 @@ namespace LibraryOfBooks
                             break;
 
                         case MenuAction.ShowBooks:
-                            library.ShowBooks();
+                            books = library.ShowBooks();
                             break;
 
                         case MenuAction.Exit:
@@ -76,6 +79,13 @@ namespace LibraryOfBooks
                         else
                         {
                             Console.WriteLine("Не получилось совершить действие!");
+                        }
+                    }
+                    else if (userNumber == (int)MenuAction.ShowBooks)
+                    {
+                        foreach (string book in books)
+                        {
+                            Console.WriteLine(book);
                         }
                     }
                 }
