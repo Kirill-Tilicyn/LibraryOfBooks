@@ -58,7 +58,7 @@ namespace LibraryOfBooks
             return true;
         }
 
-        public List<string> ShowBooks()
+        public List<string> GetBooks()
         {
             return _books;
         }

@@ -58,7 +58,7 @@ namespace LibraryOfBooks
                             break;
 
                         case MenuAction.ShowBooks:
-                            books = library.ShowBooks();
+                            books = library.GetBooks();
                             break;
 
                         case MenuAction.Exit:
