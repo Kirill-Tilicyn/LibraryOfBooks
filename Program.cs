@@ -1,4 +1,5 @@
 ﻿using System;
+using static System.Collections.Specialized.BitVector32;
 
 namespace LibraryOfBooks
 {
@@ -35,14 +36,22 @@ namespace LibraryOfBooks
                 {
                     MenuAction selectedAction = (MenuAction)userNumber;
 
+                    bool hasActionCompleted = false;
+                    string userBook = null;
+
+                    if (userNumber == (int)MenuAction.AddBook || userNumber == (int)MenuAction.DeleteBook)
+                    {
+                        userBook = RequestBookFromUser();
+                    }
+
                     switch (selectedAction)
                     {
                         case MenuAction.AddBook:
-                            library.AddBook();
+                            hasActionCompleted = library.AddBook(userBook);
                             break;
 
                         case MenuAction.DeleteBook:
-                            library.DeleteBook();
+                            hasActionCompleted = library.DeleteBook(userBook);
                             break;
 
                         case MenuAction.ShowBooks:
@@ -51,12 +60,23 @@ namespace LibraryOfBooks
 
                         case MenuAction.Exit:
                             isMenuActive = false;
-                            Console.WriteLine("Спасибо за использование нашей программы!");
                             break;
 
                         default:
                             Console.WriteLine("Действия под таким номером нет!");
                             break;
+                    }
+
+                    if (userNumber == (int)MenuAction.AddBook || userNumber == (int)MenuAction.DeleteBook)
+                    {
+                        if (hasActionCompleted)
+                        {
+                            Console.WriteLine("Действие выполнено успешно!");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Не получилось совершить действие!");
+                        }
                     }
                 }
                 else
@@ -67,7 +87,16 @@ namespace LibraryOfBooks
                 Console.WriteLine();
             }
 
+            Console.WriteLine("Спасибо за использование нашей программы!");
             Console.ReadKey();
+        }
+
+        public static string RequestBookFromUser()
+        {
+            Console.Write("Введите название книги: ");
+            string userBook = Console.ReadLine()?.Trim();
+
+            return userBook;
         }
     }
 }

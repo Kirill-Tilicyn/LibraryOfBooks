@@ -20,48 +20,42 @@ namespace LibraryOfBooks
             };
         }
 
-        public void AddBook()
+        public bool AddBook(string nameBook)
         {
-            string userBook = RequestBookFromUser();
-
-            if (userBook != null)
+            if (nameBook != null)
             {
-                if (_books.Contains(userBook))
+                if (_books.Contains(nameBook))
                 {
-                    Console.WriteLine("Такая книга в библиотеке уже есть!");
-                }
-                else
-                {
-                    _books.Add(userBook);
-                    Console.WriteLine("Книги добавлена в библиотеку!");
+                    return false;
                 }
             }
             else
             {
-                Console.WriteLine($"Вы ввели некорректное название - {userBook}");
+                return false;
             }
+
+            _books.Add(nameBook);
+
+            return true;
         }
 
-        public void DeleteBook()
+        public bool DeleteBook(string nameBook)
         {
-            string userBook = RequestBookFromUser();
-
-            if (userBook != null)
+            if (nameBook != null)
             {
-                if (_books.Contains(userBook))
+                if (!_books.Contains(nameBook))
                 {
-                    _books.Remove(userBook);
-                    Console.WriteLine("Книга удалена из библиотеки!");
-                }
-                else
-                {
-                    Console.WriteLine($"Книги - {userBook} - в библиотеке нет!");
+                    return false;
                 }
             }
             else
             {
-                Console.WriteLine($"Вы ввели некорректное название - {userBook}"); ;
+                return false;
             }
+
+            _books.Remove(nameBook);
+
+            return true;
         }
 
         public void ShowBooks()
@@ -72,14 +66,6 @@ namespace LibraryOfBooks
             {
                 Console.WriteLine(book);
             }
-        }
-
-        private string RequestBookFromUser()
-        {
-            Console.Write("Введите название книги: ");
-            string userBook = Console.ReadLine()?.Trim();
-
-            return userBook;
         }
     }
 }
